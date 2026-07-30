@@ -65,7 +65,7 @@ export async function GET(request: Request) {
               letterSpacing: "-0.005em",
             }}
           >
-            John Ray Loh — researcher and builder, Singapore.
+            Loh John Ray — researcher and builder, Singapore.
           </div>
         </div>
       </div>,

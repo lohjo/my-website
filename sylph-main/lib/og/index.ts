@@ -1,6 +1,6 @@
 import type { Metadata } from "next/types";
 
-const SITE_NAME = "John Ray Loh";
+const SITE_NAME = "Loh John Ray";
 const rawSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/[^\x20-\x7E]/g, "").trim();
 const siteUrl = rawSiteUrl.replace(/\/$/, "");
 const SITE_DESCRIPTION =
@@ -14,7 +14,7 @@ export const OpenGraph: Metadata = {
   },
   description: SITE_DESCRIPTION,
   keywords: [
-    "John Ray Loh",
+    "Loh John Ray",
     "Singapore",
     "Ngee Ann Polytechnic",
     "Engineering Science",
@@ -33,8 +33,8 @@ export const OpenGraph: Metadata = {
     "hackathons",
     "sustainability",
   ],
-  authors: [{ name: "John Ray Loh", url: "https://github.com/lohjo" }],
-  creator: "John Ray Loh",
+  authors: [{ name: "Loh John Ray", url: "https://github.com/lohjo" }],
+  creator: "Loh John Ray",
   openGraph: {
     type: "website",
     locale: "en_SG",

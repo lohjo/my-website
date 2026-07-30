@@ -1,47 +1,61 @@
 ---
-title: "Lifeline — A Sub-S$10 Open-Source Blood Sampler"
-tags: ["Hardware", "OpenSCAD", "Fusion360", "CC-BY-4.0", "LMIC", "Medical"]
-summary: "A 3D-printable, vacuum-actuated blood sampler designed for disaster relief and low-resource clinical settings. Bill of materials under S$10, 4 mL capacity, no electricity required."
+title: "Lifeline / Quickly-Draw! — A Sub-S$10 Open-Source Blood Sampler"
+tags: ["Hardware", "OpenSCAD", "TPU", "Microneedles", "CC-BY-4.0", "LMIC", "Medical"]
+summary: "A fully 3D-printable, vacuum-actuated blood sampler for disaster response and low-resource clinics. No electricity, no phlebotomist, 4 mL into a standard VacuTube, under S$10 a unit."
 author:
-  name: "John Ray Loh"
-  link: "https://github.com/lohjo"
+  name: "Loh John Ray"
+  link: "https://github.com/lohjo/hardware_projects"
   handle: "lohjo"
 time:
-  created: "2025-11-20T09:00:00.000Z"
-  updated: "2026-05-09T01:31:47.707Z"
+  created: "2026-03-20T09:00:00.000Z"
+  updated: "2026-07-30T23:45:05.496Z"
 media:
   image: "/images/lifeline-cover.png"
 related:
   links:
-    - "https://github.com/lohjo"
+    - "https://github.com/lohjo/hardware_projects"
 seo:
-  description: "Lifeline is an open-source vacuum-actuated blood sampler with a microneedle array and check-valve manifold, designed for disaster and LMIC settings and released under CC-BY-4.0."
+  description: "Lifeline (Quickly-Draw!) is an open-source, fully 3D-printable vacuum-actuated blood sampler with a 5×5 microneedle array and passive check-valve microfluidics, released under CC-BY-4.0."
 ---
 
-## The problem
+## The constraint
 
-In a field clinic without reliable mains power, a rural maternal-health post in Vietnam, or the first 72 hours after an earthquake, the constraint is not technique — it is *equipment*. A standard vacutainer system depends on a supply chain. When that supply chain breaks, the cost of drawing 4 mL of venous blood becomes infinite.
+Currently we draw blood from a vein. It hurts, the vein is not always easy to find, and it can rupture. If you are elderly you also book in advance, travel to the hospital, and wait your turn.
 
-Lifeline is one answer to that constraint. It is a fully 3D-printable blood sampler, vacuum-actuated by a hand-pumped bellows, with a microneedle array, a check-valve manifold, and a sealed collection chamber.
+Now move that same problem into a field clinic with no mains power, or a rural maternal-health post, or the first 72 hours after an earthquake. The hard part stops being technique and starts being *equipment*. A vacutainer system is a supply chain. When the supply chain breaks, the cost of drawing 4 mL of blood becomes infinite.
 
-> Sub-ten-dollar bill of materials. No electricity. Reproducible from a single SD card and a desktop FDM printer.
+Lifeline — the repo calls it **Quickly-Draw!** — is one answer. It prints on an Ender 3 plus a budget SLA printer, it runs on the strength of a human hand, and it empties into the same VacuTube the lab already uses.
 
-## Engineering decisions
+> No electricity. No trained operator. Sub-S$10 per unit. 4 mL — forty times the volume of a competing microneedle patch.
 
-The whole design pivots on three commitments.
+## How it works
 
-**Vacuum from the operator's hand, not a bulb.** A silicone bellows compressed between two printed PETG plates produces ~25 kPa of negative pressure across three pumps. This is enough to fill a 4 mL chamber in 18–24 seconds at body temperature. A bulb design was 40% cheaper but unreliable across operators with smaller hand spans.
+**Prime.** Squeeze the TPU 95A bellows. The accordion folds compress and store −80 to −96 kPa. Squeeze force is 15–25 N, which most adults including elderly users can produce.
 
-**Check-valve manifold over a single duckbill.** Two opposing one-way valves, each a flexure printed in-place, eliminate the failure mode where a single valve gets fouled by a clot and the entire sample is lost. The cost is one extra hour of print time per unit.
+**Apply.** Press it to the skin. A dual-spring mechanism fires a 5×5 solid microneedle array at high velocity and retracts it inside 50 ms.
 
-**Microneedle array, not a single 21G.** A 7×7 array of 800 µm needles distributes the puncture force, reduces patient flinching, and tolerates skin variation across paediatric to geriatric patients. The trade-off is shorter draw depth — which is acceptable for venous capture against a tourniquet, not arterial.
+**Draw.** Release. The bellows springs back, the inlet check valve opens at 5–8 kPa, and capillary blood moves through five radial microfluidic channels into the vial.
 
-## The CAD release
+## Why it does not hurt much
 
-All Fusion360 source files, OpenSCAD parametric variants, print profiles, sterilisation protocol, and a clinical-handling cheat-sheet are released under **CC-BY-4.0**. A field-ready PDF assembly guide is included so the design can be reproduced without internet access — only a printed sheet and the printer.
+The stratum corneum has no pain receptors. Below about 1,500 µm you start reaching nerve endings in the papillary dermis, so our needles stop at 600–800 µm with a sub-micron tip radius and a 3.0 mm pitch. Combine that with a sub-50 ms dwell time and the literature puts pain reduction at roughly 95% against conventional venipuncture.
 
-The licence choice was deliberate. CC-BY-4.0 lets a hospital, an NGO, or a university lab adapt the design without needing to negotiate with us. Attribution is the only ask.
+Solid needles rather than hollow ones, because they are stronger, they do not clog, and SLA can actually make the tip sharp enough.
 
-## What's next
+## Decisions I would defend
 
-A clinical-grade variant with a moulded silicone gasket (replacing the printed flexure check valve) is in design review. Field testing with a partner clinic in central Vietnam is being scoped under SAIL.
+**Bellows, not a bulb.** A bulb was cheaper. It was also unreliable across operators with smaller hand spans, and that failure mode lands hardest on exactly the community health workers this is for. The bellows geometry follows Tawk et al. (2019) — 45° fold angle, 1.2–1.5 mm wall at the root, printed vertically so the layer lines run perpendicular to the fold. About 21,500 cycles before fatigue failure.
+
+**Two check valves, not one duckbill.** A single valve fouled by a clot loses the whole sample. Two opposing one-way flexures cost an extra hour of print time per unit and remove the failure mode.
+
+**Earlier revisions were wrong and that is on the record.** The first design I sketched used a 7×7 array and about 25 kPa from a silicone bellows squeezed between PETG plates. The current one is 5×5 at −80 to −96 kPa in printed TPU. I am leaving that trail visible because the reason for the change — needle-force distribution against achievable vacuum — is the actual engineering content.
+
+## How it was made
+
+Written in OpenSCAD with a lot of iterative prompting, sketched on paper first, then rendered and exported to STL. I am not going to pretend the parametric CAD wrote itself; I prompted my way through it and learned the geometry on the way. The whole thing is open-sourced under **CC-BY-4.0** — CAD source, print profiles, renders, and a technical report — because a hospital or an NGO should be able to adapt this without negotiating with me. Attribution is the only ask.
+
+If you want to print one, or fix one of my valves, the files are in [`hardware_projects/lifeline`](https://github.com/lohjo/hardware_projects).
+
+## Next
+
+A clinical-grade variant with a moulded silicone gasket replacing the printed flexure valve. Field testing with a partner clinic in central Vietnam, scoped through [SAIL](/writing/sail-cross-cultural-engineering). Built for the Lifeline Challenge; still open, still unfinished, still printable tonight.

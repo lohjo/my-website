@@ -68,12 +68,12 @@
 }
 
 html {
-  scrollbar-gutter: stable;
   font-size: 14px;
   line-height: 21px;
   color: var(--fg);
   letter-spacing: -0.09px;
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
   background-color: var(--bg);
   scroll-behavior: smooth;
@@ -197,8 +197,8 @@ article [data-highlight]::before {
   z-index: -10;
   content: "";
   background-color: transparent;
-  transform: scaleY(1.1);
   transition: all 500ms;
+  transform: scaleY(1.1);
 }
 
 article [data-highlight="true"]::before {

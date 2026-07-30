@@ -1,3 +1,4 @@
+import { Link as NextViewTransition } from "next-view-transitions";
 import { Footer } from "@/components/footer";
 import Link from "@/components/link";
 import * as FadeIn from "@/components/motion/staggers/fade";
@@ -5,7 +6,7 @@ import { Posts } from "@/components/posts";
 import { ProjectCard } from "@/components/project-card";
 import { getPosts } from "@/lib/mdx";
 
-const FEATURED_SLUGS = ["sentinel", "lifeline", "contextguard"];
+const FEATURED_SLUGS = ["sentinel", "soar", "lifeline"];
 
 export default function Home() {
   const projects = getPosts("projects");
@@ -15,10 +16,18 @@ export default function Home() {
     <FadeIn.Container>
       <FadeIn.Item>
         <header className="flex flex-col gap-1">
-          <h1 className="font-serif">John Ray Loh</h1>
-          <p className="!mt-2 max-w-[52ch] text-muted">
-            Engineering Science student in Singapore. I build things at the intersection of deep-tech research and human-centred engineering — open-source
-            medical devices, multimodal AI tooling, and a CO₂ adsorption project that I am, at this moment, fitting breakthrough curves to.
+          <h1 className="font-serif">Loh John Ray</h1>
+          <p className="!mt-2 max-w-[54ch] text-muted">
+            Year 3 Engineering Science student in Singapore. My research is CO₂ adsorption — packed-bed columns, polymer sorbents, breakthrough curves I am
+            fitting at this moment. My builds sit elsewhere: multimodal AI for misinformation, a voice-directed surgical co-pilot, and a blood sampler you can
+            print tonight for under S$10.
+          </p>
+          <p className="!mt-3 max-w-[54ch] text-muted">
+            Both, at once, all the way down. How I got here is{" "}
+            <NextViewTransition href="/about" className="underline decoration-1 decoration-gray-a4 underline-offset-2 transition-colors hover:text-accent">
+              on the about page
+            </NextViewTransition>
+            .
           </p>
         </header>
       </FadeIn.Item>
@@ -32,6 +41,10 @@ export default function Home() {
             ))}
           </div>
         </section>
+      </FadeIn.Item>
+
+      <FadeIn.Item>
+        <Posts category="projects" />
       </FadeIn.Item>
 
       <FadeIn.Item>
