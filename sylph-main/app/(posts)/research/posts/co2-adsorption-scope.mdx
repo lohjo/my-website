@@ -3,12 +3,12 @@ title: "CO₂ Adsorption in Packed-Bed Columns: Project Scope"
 tags: ["DAC", "Adsorption", "Polymer Sorbents", "Packed-Bed", "Research"]
 summary: "An introduction to the research project: studying CO₂ capture on polymer-based sorbents in a packed-bed column, framed against the broader Direct Air Capture problem."
 author:
-  name: "John Ray Loh"
+  name: "Loh John Ray"
   link: "https://github.com/lohjo"
   handle: "lohjo"
 time:
   created: "2026-01-22T09:00:00.000Z"
-  updated: "2026-05-09T01:31:47.713Z"
+  updated: "2026-07-30T23:45:05.500Z"
 related:
   links:
     - "https://github.com/lohjo"
@@ -34,13 +34,19 @@ Useful to us means three things:
 
 1. A **mass-transfer-coefficient estimate** that we trust enough to feed into a sizing calculation.
 2. A **breakthrough time prediction** that lands within ±15% across the parameter range we tested.
-3. A **regeneration model** that tells us how much of the sorbent capacity is recoverable per cycle.
+3. A **capacity model** that tells us how much of the sorbent capacity is usable per cycle.
 
-These are modest goals at the scale of an undergraduate research project. They are also non-trivial — the literature is fragmented, much of it German and Dutch, and the modelling conventions differ across labs.
+These are modest goals at the scale of a Year-3 design project. They are also non-trivial — the literature is fragmented, much of it German and Dutch, and the modelling conventions differ across labs.
+
+## Who and when
+
+This is **ProjID3**, my Ngee Ann Year-3 design project, supervised by Prof. Erik Birgersson (NUS) and Dr. Prapatsorn Borisut (SUTD). Interim report in Week 7, final report Week 17, final presentation Week 18. Those dates are the real constraint on everything below.
 
 ## Where we are
 
-The bench rig is built. Initial breakthrough runs have been recorded for two polymer formulations at 25 °C. Curve-fitting is underway against pseudo-first-order (PFO), linear-driving-force (LDF), and pseudo-second-order (PSO) models. The next post in this series goes deep on those models — what each one is actually saying about the underlying physics, and where each one breaks down.
+The bench rig is built. Five real runs are recorded and they are the only measured data in the repo — everything else with a tidy filename is synthetic validation, and I label it that way so future-me does not mistake a placeholder for an experiment.
+
+Fitting runs through a 24-model fitter against pseudo-first-order (PFO), linear-driving-force (LDF), and pseudo-second-order (PSO) families. The next post in this series goes deep on those models — what each one is actually saying about the underlying physics, and where each one breaks down. The post after that covers the day we changed the question.
 
 ## Reading list
 

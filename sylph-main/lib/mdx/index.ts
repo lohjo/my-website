@@ -1,6 +1,6 @@
-import fs from "fs";
+import fs from "node:fs";
+import path from "node:path";
 import matter from "gray-matter";
-import path from "path";
 import type { Post } from "@/types/post";
 
 function readFile(filePath: string): Post | null {

@@ -25,6 +25,7 @@ git status --short
 ```
 
 If any tracked files have unstaged changes or staged-but-uncommitted changes, **abort** and tell the user:
+
 > "Working tree is dirty. Please stash or commit your changes before running /daily."
 
 ---
@@ -43,6 +44,7 @@ Collect: commit hashes, commit messages, list of files touched. If no commits si
 ### 2b. Claude chat history (today)
 
 Scan the JSONL project directory for this repo. The path on the user's machine is typically one of:
+
 - `~/.claude/projects/*/` (Linux/macOS)
 - `C:\Users\<User>\.claude\projects\C--Users-<User>-Projects-GitHub-my-website\` (Windows)
 
@@ -55,6 +57,7 @@ find ~/.claude/projects -name "*.jsonl" -newer /tmp/midnight_marker 2>/dev/null
 Create the marker if needed: `touch -t $(date +%Y%m%d)0000 /tmp/midnight_marker`.
 
 For each found file, read lines and extract:
+
 - `role:"user"` → content string
 - `role:"assistant"` → tool-call summaries (tool name + brief description if present)
 
@@ -73,6 +76,7 @@ ls ~/.claude/projects/*/memory/*.md 2>/dev/null | head -20
 For each memory file found, check `stat` mtime. If modified today, read the file. Filter to memories whose content includes keywords: `project`, `feedback`, `decision`, `built`, `learned`, `changed`, `added`, `fixed`. These carry the most portfolio-relevant signal.
 
 If memories are git-tracked, use:
+
 ```bash
 git log --since=midnight --name-only -- path/to/memory/
 ```
@@ -80,6 +84,7 @@ git log --since=midnight --name-only -- path/to/memory/
 ### 2d. User notes (interactive — do this after auto-gather, before synthesis)
 
 Prompt the user exactly once:
+
 > "Anything else from today worth adding to the portfolio? (Press Enter to skip.)"
 
 Capture free-form text. Mix into synthesis alongside gathered data.
@@ -91,6 +96,7 @@ Capture free-form text. Mix into synthesis alongside gathered data.
 ### 3a. Build post index
 
 Read every `.mdx` in the three sections (run in parallel):
+
 - `sylph-main/app/(posts)/projects/posts/`
 - `sylph-main/app/(posts)/research/posts/`
 - `sylph-main/app/(posts)/writing/posts/`

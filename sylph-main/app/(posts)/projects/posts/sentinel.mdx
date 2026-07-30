@@ -1,53 +1,70 @@
 ---
-title: "SENTINEL — Multimodal AI-Generated Content Detection"
-tags: ["AI", "FastAPI", "Gemini", "SEA-LION GUARD", "ClickHouse", "Cloud Run", "WXT", "Svelte"]
-summary: "A real-time, multimodal misinformation defence platform built around Google Gemini and SEA-LION GUARD, with a Chrome extension that flags AI-generated text, images, and audio inline."
+title: "SENTINEL — Catching Fake Content Before It Spreads"
+tags: ["AI", "FastAPI", "Gemini", "SEA-LION GUARD", "ClickHouse", "Cloud Run", "Telegram", "ADK"]
+summary: "A multimodal detection agent for text, images, audio and video, built in 24 hours at Hackomania 2026 and then extended for the Gemini Live Agent Challenge. Telegram bot, Cloud Run backend, SEA-LION GUARD for the languages Singapore actually speaks."
 author:
-  name: "John Ray Loh"
-  link: "https://github.com/lohjo"
+  name: "Loh John Ray"
+  link: "https://github.com/lohjo/jwj2026"
   handle: "lohjo"
 time:
   created: "2026-02-14T09:00:00.000Z"
-  updated: "2026-05-09T01:31:47.713Z"
+  updated: "2026-07-30T23:45:05.496Z"
 media:
   image: "/images/sentinel-cover.png"
 related:
   links:
-    - "https://github.com/lohjo"
+    - "https://sentinel-907933353915.asia-southeast1.run.app"
+    - "https://github.com/lohjo/jwj2026"
+    - "https://hackomania.geekshacking.com/"
 seo:
-  description: "SENTINEL is a multimodal AI-generated content detection platform combining FastAPI, Google Gemini, and SEA-LION GUARD, deployed on Google Cloud Run with ClickHouse analytics."
+  description: "SENTINEL is a multimodal AI-generated content detection platform combining FastAPI, Google Gemini, SEA-LION GUARD and ClickHouse on Cloud Run, built for Hackomania 2026 and the Gemini Live Agent Challenge."
 ---
 
-## Why this exists
+Have you ever wondered how Singapore is supposed to win the race against fake news? Neither had I, until ahrefs put the problem statement in front of me at Hackomania:
 
-The Singapore information environment is small, multilingual, and increasingly contested. Synthetic media — generated text, deepfaked voice, AI-stylised images — is no longer a curiosity. By the time a piece of content is shared in a WhatsApp chat or surfaced through a feed, the cost of being wrong is already paid.
+> How might we design AI-powered solutions that help local and multilingual communities in Singapore assess information credibility, understand context, and make informed decisions — especially during times of uncertainty?
 
-SENTINEL is a defence layer that runs *before* a reader forms a belief. It operates on the page they are reading, not on the platform's moderation queue.
+SENTINEL is my answer. Send it anything — text, an image, a voice note, a video — and it tells you what it thinks and why, out loud. It lives on [Telegram as @jwjbot](https://sentinel-907933353915.asia-southeast1.run.app) and on a [Cloud Run web console](https://sentinel-907933353915.asia-southeast1.run.app) you can open right now.
 
-## Architecture
+Try it with this, which is the kind of thing that actually gets forwarded:
 
-The system is split into three coordinated services.
+```text
+紧急通知：新加坡政府宣布派发1000元现金券，立即点击链接领取。
+```
+
+## Two gaps, not one
+
+The reactive gap is the obvious one: verification happens after the forward. You get the voice note, you believe the voice note.
+
+The proactive gap is the one I did not expect to find. Every official announcement creates an information vacuum, and the vacuum fills with whatever is fastest. In February 2020, a DORSCON Orange advisory produced rice-shortage rumours on WhatsApp within two hours. The correction landed eight hours later, after 300,000 people had already queued.
+
+So SENTINEL has a second mode. A comms officer pastes an announcement draft, and the system predicts the false narratives it is likely to spawn, then drafts counter-narratives in four languages before the announcement goes out.
+
+## Stack
 
 <TechStack
   groups={[
-    { label: "Backend", items: ["FastAPI", "Pydantic", "Google Gemini API", "SEA-LION GUARD"] },
-    { label: "Extension", items: ["WXT", "Svelte", "TypeScript", "Vite"] },
-    { label: "Infra", items: ["Google Cloud Run", "ClickHouse", "Docker", "GitHub Actions"] },
+    { label: "Runtime", items: ["Python 3.11", "FastAPI", "Uvicorn", "python-telegram-bot"] },
+    { label: "Models", items: ["Gemini 2.5 Flash", "Gemini Live (native audio)", "SEA-LION GUARD", "SEA-LION Gemma 27B-IT"] },
+    { label: "Data", items: ["ClickHouse", "Gemini embedding-001", "cosineDistance search"] },
+    { label: "Infra", items: ["Cloud Run (asia-southeast1)", "Cloud Build", "Docker", "Google ADK"] },
   ]}
 />
 
-The extension performs page-level signal extraction: paragraph segmentation, image hashing, audio fingerprinting if a `<video>` or `<audio>` element is present. It batches signals into a single multipart request to a FastAPI gateway running on Cloud Run.
+SEA-LION GUARD does the deterministic safety and AI-generation classification; the Gemini ensemble cross-checks it; SEA-LION Gemma handles EN↔ZH/MS/TA and Singlish. Every verdict is written to ClickHouse so I can look at false-positive rate by language rather than guess at it.
 
-The gateway routes requests to detection adapters. Text passes through SEA-LION GUARD for Southeast-Asian-language coverage, then a Gemini ensemble for cross-checking. Image and audio claims hit Gemini multimodal endpoints with explicit detection prompts and confidence calibration. Every verdict is written to ClickHouse for longitudinal analysis — false-positive rate by language, latency by content type, drift over time.
+## What I actually learned
 
-## What I learned shipping it
+**Latency is the product.** A person will wait 600 ms for an answer. At 1.5 s they have already scrolled. Almost all of my wins came from batching requests, not from a better model.
 
-Three things stand out.
+**English benchmarks lie about Singapore.** Accuracy on English-only evaluation says nothing about Bahasa Indonesia, Tamil, or Singlish. SEA-LION GUARD was the only part of the stack that handled Singlish without flattening it into "English, but wrong".
 
-1. **Latency budget is the product.** A reader will tolerate a 600 ms inline annotation; 1.5 s and they have already moved on. The real engineering problem was not "can we detect this," but "can we detect this in the time it takes to scroll past it." Most of the wins came from request batching, not better models.
-2. **Multilingual evaluation is non-negotiable.** Detection accuracy on English-only benchmarks does not predict accuracy on Bahasa Indonesia, Tagalog, or Singlish. SEA-LION GUARD is the only piece of the stack that handled Singlish without flattening it.
-3. **Calibration matters more than confidence.** Showing a user "92% AI-generated" and being wrong destroys trust faster than showing "uncertain" honestly. The UI now reports a *signal*, not a verdict.
+**Calibration beats confidence.** Telling someone "92% AI-generated" and being wrong destroys trust faster than saying "uncertain" honestly. The interface now reports a signal, not a verdict.
 
-## Status
+**Containers are not scary.** I learned Cloud Run and `cloudbuild.yaml` from Google's ADK workshops on YouTube — the way-back-home multimodal agent one genuinely changed how I think about building agents. Level 0 generated an avatar; level 1 taught me how three specialist subagents run in parallel to find one thing. I went from watching that to shipping a container that talks back to me.
 
-Submitted to **Hackomania 2026** and the **Gemini Live Agent Challenge**. Source repositories are private during the judging window; will open-source after.
+And to be honest: Claude did a lot of the coding. What I brought was the problem framing, the SEA-language evaluation, and the stubbornness to keep cutting latency. I would rather say that plainly than pretend otherwise.
+
+## Where it goes next
+
+Group-chat invocation, stronger privacy handling for forwarded content, and the full prediction engine rather than the demo path. Submitted to [Hackomania 2026](https://hackomania.geekshacking.com/) (in person, 24 hours) and the [Gemini Live Agent Challenge](https://geminiliveagentchallenge.devpost.com/).
