@@ -72,6 +72,12 @@ export async function GET(request: Request) {
       {
         width: 1200,
         height: 600,
+        headers: {
+          // The image is a pure function of the title, so every crawler and
+          // chat app that unfurls a link can be served from cache instead of
+          // waking this function.
+          "cache-control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+        },
       },
     );
   } catch {

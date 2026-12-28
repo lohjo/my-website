@@ -93,3 +93,9 @@ test("the OG image route returns a PNG", async () => {
   const bytes = new Uint8Array(await response.arrayBuffer());
   assert.deepEqual([...bytes.slice(0, 4)], [0x89, 0x50, 0x4e, 0x47], "GET /api/og did not return PNG bytes");
 });
+
+test("the OG image route is cacheable", async () => {
+  const response = await fetch(`${base}/api/og?title=Check`);
+  const header = response.headers.get("cache-control") ?? "";
+  assert.match(header, /s-maxage=\d+/, `GET /api/og sent cache-control ${JSON.stringify(header)}; without s-maxage every link unfurl wakes the function`);
+});
