@@ -1,8 +1,11 @@
 {
-  "name": "my-website",
-  "private": true,
-  "packageManager": "pnpm@9.1.0",
-  "dependencies": {
-    "next": "16.1.4"
-  }
+	"name": "my-website",
+	"private": true,
+	"packageManager": "pnpm@9.1.0",
+	"dependencies": {
+		"next": "16.1.4"
+	},
+	"scripts": {
+		"check": "cd sylph-main && npm run check"
+	}
 }
