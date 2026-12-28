@@ -45,6 +45,19 @@ yarn-error.log*
 .firecrawl/
 .playwright-cli/
 playwright-screenshots/
+UsersUserProjectsGitHubmy-websiteplaywright-screenshots/
+
+# One-off scripts and notes that sit in a working copy but are not the site.
+# These were ignored before and still match untracked files, so keep them out
+# of a public repository.
+*.docx
+prompt.md
+deployment_logs.md
+check-links.js
+playwright-test.js
+section-screenshots.js
+theme-test.js
+theme-test2.js
 
 # Root lockfiles: the app lives in sylph-main/ and keeps the lockfile that
 # matters. The root package.json exists only so Vercel detects Next.js.
